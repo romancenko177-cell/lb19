@@ -1,0 +1,33 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Введіть рядок:");
+        string input = Console.ReadLine();
+
+        string result = "";
+        bool lastWasSpace = false;
+
+        foreach (char ch in input)
+        {
+            if (ch == ' ')
+            {
+                if (!lastWasSpace)
+                {
+                    result += ch;
+                    lastWasSpace = true;
+                }
+            }
+            else
+            {
+                result += ch;
+                lastWasSpace = false;
+            }
+        }
+
+        Console.WriteLine("Результат:");
+        Console.WriteLine(result);
+    }
+}
